@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Sahyro</title>
+  <meta name="description" content="Sahyro offers premium digital services: Website Development, App Development, AI Solutions, UI/UX Design, Social Media Management, SaaS Development, and Automation Systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      var theme = localStorage.getItem('sahyro-theme') || 'light';
+      var accent = localStorage.getItem('sahyro-accent') || 'green';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-accent', accent);
+      var perf = localStorage.getItem('sahyro-performance');
+      if (perf === 'true') document.documentElement.setAttribute('data-performance', 'true');
+      var font = localStorage.getItem('sahyro-fontsize');
+      if (font) document.documentElement.setAttribute('data-font', font);
+      var layout = localStorage.getItem('sahyro-layoutWidth');
+      if (layout) document.documentElement.setAttribute('data-layout', layout);
+      var interfaceMode = localStorage.getItem('sahyro-interfaceMode');
+      if (interfaceMode) document.documentElement.setAttribute('data-interface', interfaceMode);
+    })();
+  </script>
+  <style>
+    body.page-entering { opacity: 0; }
+    body.page-entered { opacity: 1; transition: opacity 0.35s ease; }
+  </style>
+</head>
+<body class="page-entering">
+
+  <!-- ===== 1. NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Sahyro</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="ai-tools.html" class="nav-link">AI Tools</a>
+        <a href="apps.html" class="nav-link">Apps</a>
+        <a href="social-media.html" class="nav-link">Social Media</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 2. SERVICES HERO ===== -->
+  <section class="services-hero">
+    <div class="services-hero-bg">
+      <div class="glow-orb g1"></div>
+      <div class="glow-orb g2"></div>
+      <div class="glow-orb g3"></div>
+    </div>
+    <canvas id="services-particles"></canvas>
+    <div class="container">
+      <div class="services-hero-content" data-aos="fade-up">
+        <span class="section-tag">Premium Digital Services</span>
+        <h1 class="services-hero-title">We Build Powerful <span class="gradient-text">Digital Experiences</span></h1>
+        <p class="services-hero-subtitle">From websites and AI tools to mobile apps, automation systems and branding — we help businesses launch modern digital products.</p>
+        <div class="services-hero-actions">
+          <a href="#services-grid" class="btn btn-primary btn-lg">Start Your Project <i class="fas fa-arrow-right"></i></a>
+          <a href="index.html#portfolio" class="btn btn-outline btn-lg">View Portfolio <i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="floating-cards">
+      <div class="float-service-card" style="--float-delay: 0s; top: 20%; left: 5%;"><i class="fas fa-brain"></i> AI Tools</div>
+      <div class="float-service-card" style="--float-delay: -2s; top: 35%; right: 3%;"><i class="fas fa-code"></i> Web Development</div>
+      <div class="float-service-card" style="--float-delay: -4s; top: 50%; left: 2%;"><i class="fas fa-mobile-alt"></i> Mobile Apps</div>
+      <div class="float-service-card" style="--float-delay: -1s; bottom: 22%; right: 6%;"><i class="fas fa-paint-brush"></i> UI/UX Design</div>
+      <div class="float-service-card" style="--float-delay: -3s; top: 62%; right: 16%;"><i class="fas fa-hashtag"></i> Social Media</div>
+      <div class="float-service-card" style="--float-delay: -5s; bottom: 28%; left: 8%;"><i class="fas fa-cogs"></i> Automation</div>
+    </div>
+  </section>
+
+  <!-- ===== 3. SERVICES GRID ===== -->
+  <section class="services-grid-section" id="services-grid">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our <span class="gradient-text">Services</span></h2>
+        <p class="section-desc">End-to-end digital solutions tailored for modern businesses and startups.</p>
+      </div>
+      <div class="services-grid">
+        <!-- 1. Website Development -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="s-card-icon"><i class="fas fa-globe"></i></div>
+          <h3>Website Development</h3>
+          <p>Modern, responsive websites built with cutting-edge technology.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Business Websites</li>
+            <li><i class="fas fa-check"></i> Portfolio Websites</li>
+            <li><i class="fas fa-check"></i> E-commerce Websites</li>
+            <li><i class="fas fa-check"></i> Landing Pages</li>
+            <li><i class="fas fa-check"></i> School Websites</li>
+            <li><i class="fas fa-check"></i> Responsive Design</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 2. App Development -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="s-card-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p>Native and cross-platform mobile applications for every need.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Android Apps</li>
+            <li><i class="fas fa-check"></i> Flutter Apps</li>
+            <li><i class="fas fa-check"></i> Billing Apps</li>
+            <li><i class="fas fa-check"></i> Calculator Apps</li>
+            <li><i class="fas fa-check"></i> AI Apps</li>
+            <li><i class="fas fa-check"></i> APK Systems</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 3. AI Solutions -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="s-card-icon"><i class="fas fa-brain"></i></div>
+          <h3>AI Solutions</h3>
+          <p>Cutting-edge artificial intelligence systems for modern businesses.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> AI Chatbot</li>
+            <li><i class="fas fa-check"></i> AI Image Generator</li>
+            <li><i class="fas fa-check"></i> Voice Assistant</li>
+            <li><i class="fas fa-check"></i> AI Automation</li>
+            <li><i class="fas fa-check"></i> AI APIs</li>
+            <li><i class="fas fa-check"></i> AI Workflow Systems</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 4. UI/UX Design -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="s-card-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful, intuitive interfaces that users love.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Modern Interfaces</li>
+            <li><i class="fas fa-check"></i> Glassmorphism UI</li>
+            <li><i class="fas fa-check"></i> Mobile Responsive Design</li>
+            <li><i class="fas fa-check"></i> Animations</li>
+            <li><i class="fas fa-check"></i> Dashboard Design</li>
+            <li><i class="fas fa-check"></i> SaaS UI</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 5. Social Media Management -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="s-card-icon"><i class="fas fa-hashtag"></i></div>
+          <h3>Social Media Management</h3>
+          <p>Strategic social media growth and management services.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Instagram Branding</li>
+            <li><i class="fas fa-check"></i> YouTube Management</li>
+            <li><i class="fas fa-check"></i> SEO Optimization</li>
+            <li><i class="fas fa-check"></i> Content Strategy</li>
+            <li><i class="fas fa-check"></i> Reels &amp; Shorts</li>
+            <li><i class="fas fa-check"></i> Growth Strategy</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 6. SaaS Development -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="s-card-icon"><i class="fas fa-cloud"></i></div>
+          <h3>SaaS Development</h3>
+          <p>Scalable cloud-based software platforms for modern businesses.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Admin Dashboards</li>
+            <li><i class="fas fa-check"></i> Authentication Systems</li>
+            <li><i class="fas fa-check"></i> APIs</li>
+            <li><i class="fas fa-check"></i> Analytics</li>
+            <li><i class="fas fa-check"></i> Subscription Systems</li>
+            <li><i class="fas fa-check"></i> Cloud UI</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- 7. Automation Systems -->
+        <div class="s-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="s-card-icon"><i class="fas fa-cogs"></i></div>
+          <h3>Automation Systems</h3>
+          <p>Streamline operations with powerful automation solutions.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> WhatsApp Automation</li>
+            <li><i class="fas fa-check"></i> AI Automation</li>
+            <li><i class="fas fa-check"></i> Workflow Automation</li>
+            <li><i class="fas fa-check"></i> Email Automation</li>
+            <li><i class="fas fa-check"></i> No-Code Systems</li>
+            <li><i class="fas fa-check"></i> Productivity Tools</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline s-card-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. PROCESS ===== -->
+  <section class="process-section" data-aos="fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How We Work</span>
+        <h2 class="section-title">Our <span class="gradient-text">Process</span></h2>
+      </div>
+      <div class="process-timeline">
+        <div class="process-line"></div>
+        <div class="process-step" data-aos="fade-right">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fas fa-lightbulb"></i></div>
+            <h4>Idea Discussion</h4>
+            <p>We understand your vision, goals and requirements through detailed discussions.</p>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-left">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fas fa-paint-brush"></i></div>
+            <h4>UI/UX Planning</h4>
+            <p>We design wireframes, prototypes and visual mockups for your approval.</p>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-right">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fas fa-code"></i></div>
+            <h4>Development</h4>
+            <p>Our team builds your project using modern technologies and best practices.</p>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-left">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fas fa-vial"></i></div>
+            <h4>Testing</h4>
+            <p>Rigorous testing across devices and browsers to ensure quality.</p>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-right">
+          <div class="step-number">05</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fas fa-rocket"></i></div>
+            <h4>Launch &amp; Support</h4>
+            <p>We deploy your project and provide ongoing maintenance and support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. TECH STACK ===== -->
+  <section class="tech-section" data-aos="fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Technology</span>
+        <h2 class="section-title">Our Tech <span class="gradient-text">Stack</span></h2>
+      </div>
+      <div class="tech-marquee">
+        <div class="tech-track">
+          <div class="tech-icon"><i class="fab fa-html5" style="color:#e34f26"></i><span>HTML</span></div>
+          <div class="tech-icon"><i class="fab fa-css3-alt" style="color:#1572b6"></i><span>CSS</span></div>
+          <div class="tech-icon"><i class="fab fa-js" style="color:#f7df1e"></i><span>JavaScript</span></div>
+          <div class="tech-icon"><i class="fab fa-react" style="color:#61dafb"></i><span>React</span></div>
+          <div class="tech-icon"><i class="fas fa-fire" style="color:#ffca28"></i><span>Firebase</span></div>
+          <div class="tech-icon"><i class="fab fa-node-js" style="color:#339933"></i><span>Node.js</span></div>
+          <div class="tech-icon"><i class="fas fa-database" style="color:#47a248"></i><span>MongoDB</span></div>
+          <div class="tech-icon"><i class="fab fa-python" style="color:#3776ab"></i><span>Python</span></div>
+        </div>
+        <div class="tech-track tech-track-reverse">
+          <div class="tech-icon"><i class="fas fa-brain" style="color:#ff6f00"></i><span>TensorFlow</span></div>
+          <div class="tech-icon"><i class="fab fa-flutter" style="color:#02569b"></i><span>Flutter</span></div>
+          <div class="tech-icon"><i class="fab fa-figma" style="color:#f24e1e"></i><span>Figma</span></div>
+          <div class="tech-icon"><i class="fab fa-aws" style="color:#ff9900"></i><span>AWS</span></div>
+          <div class="tech-icon"><i class="fab fa-github" style="color:var(--text-primary)"></i><span>GitHub</span></div>
+          <div class="tech-icon"><i class="fas fa-microchip" style="color:#74aa9c"></i><span>OpenAI</span></div>
+          <div class="tech-icon"><i class="fab fa-html5" style="color:#e34f26"></i><span>HTML</span></div>
+          <div class="tech-icon"><i class="fab fa-css3-alt" style="color:#1572b6"></i><span>CSS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. FEATURED PROJECTS ===== -->
+  <section class="projects-section" data-aos="fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+        <p class="section-desc">Some of our recent work that showcases our expertise and creativity.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"><i class="fas fa-image"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>AI</span><span>React</span></div>
+            <h4>AI Image Generator</h4>
+            <p>Generate stunning images from text prompts using AI models.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #22c55e, #16a34a);"><i class="fas fa-file-invoice"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>Flutter</span><span>Mobile</span></div>
+            <h4>Billing App</h4>
+            <p>Complete billing and invoice management application for businesses.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #6366f1, #4f46e5);"><i class="fas fa-chart-bar"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>React</span><span>SaaS</span></div>
+            <h4>SaaS Dashboard</h4>
+            <p>Modern analytics dashboard with real-time data visualization.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);"><i class="fas fa-school"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>HTML</span><span>Responsive</span></div>
+            <h4>School Website</h4>
+            <p>Complete school website with admissions portal and event management.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #14b8a6, #0d9488);"><i class="fas fa-robot"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>AI</span><span>Python</span></div>
+            <h4>AI Chatbot</h4>
+            <p>Intelligent customer support chatbot powered by natural language processing.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #f97316, #ea580c);"><i class="fas fa-palette"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>UI/UX</span><span>React</span></div>
+            <h4>Portfolio Website</h4>
+            <p>Premium portfolio website with glassmorphism design and smooth animations.</p>
+            <a href="#" class="btn btn-sm btn-outline">Live Preview <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. STATS ===== -->
+  <section class="services-stats" data-aos="fade-up">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-num" data-target="20">0</div><span>Projects Completed</span></div>
+        <div class="stat-item"><div class="stat-num" data-target="14">0</div><span>Technologies</span></div>
+        <div class="stat-item"><div class="stat-num" data-target="100">0</div><span>% Responsive</span></div>
+        <div class="stat-item"><div class="stat-num" data-target="247">0</div><span>Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. TESTIMONIALS ===== -->
+  <section class="services-testimonials" data-aos="fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"Sahyro built an amazing AI-powered dashboard for our startup. The team was professional, responsive and delivered ahead of schedule."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">S</div>
+            <div><h4>Sarah Johnson</h4><span>CEO, TechFlow</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"The website they created for my agency is stunning. Modern design, fast performance, and the AI chatbot integration exceeded our expectations."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">M</div>
+            <div><h4>Michael Chen</h4><span>Founder, CreativSpace</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p class="testimonial-text">"Outstanding mobile app development. The Flutter app they built is smooth, feature-rich, and our users love it. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">R</div>
+            <div><h4>Rita Patel</h4><span>Product Manager, AppNova</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. FAQ ===== -->
+  <section class="services-faq" data-aos="fade-up">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQs</span>
+        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">What is the typical project delivery time? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Delivery times range from 5 days for simple landing pages to 20+ days for complex AI-powered systems. We provide a clear timeline in every proposal.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How much do your services cost? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Pricing starts from ₹9,999 for basic websites and scales based on project complexity. Contact us for a custom quote tailored to your specific requirements.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can you integrate AI into my existing project? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Yes! We specialize in AI integration — from chatbots and voice assistants to recommendation engines and data analytics for existing platforms.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Will my website be mobile responsive? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Every project we deliver is fully responsive and optimized for all devices — mobile, tablet, and desktop — following mobile-first design principles.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you offer hosting and domain setup? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Yes, we provide hosting setup, domain configuration, SSL certificates, and CDN setup assistance to ensure your project runs smoothly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you provide ongoing maintenance? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer"><p>Yes! We offer 30 days of free bug-fix support after delivery, plus affordable ongoing maintenance packages to keep your project updated and secure.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10. CTA ===== -->
+  <section class="services-cta" data-aos="fade-up">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready To Build Your Next Digital Product?</h2>
+        <p>Let's turn your vision into reality with cutting-edge technology and premium design.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary btn-lg">Start Project <i class="fas fa-arrow-right"></i></a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Contact Us <i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Sahyro</a>
+          <p>Crafting future-ready digital experiences. We build modern websites, apps, AI tools & automation systems.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="services.html">Web Development</a>
+            <a href="services.html">App Development</a>
+            <a href="services.html">AI Solutions</a>
+            <a href="services.html">UI/UX Design</a>
+            <a href="services.html">SaaS Development</a>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="services.html">Services</a>
+            <a href="blog.html">Blog</a>
+            <a href="index.html#ai-showcase">AI Solutions</a>
+            <a href="index.html#reviews">Reviews</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sahyro. All rights reserved. Crafted with <i class="fas fa-heart"></i></p>
+        <p class="tagline">Crafting Future-Ready Digital Experiences</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SETTINGS OVERLAY ===== -->
+  <div class="settings-overlay" id="settingsOverlay"></div>
+
+  <!-- ===== SETTINGS PANEL ===== -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+      <button class="settings-close" id="settingsClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row"><span class="setting-label">🌙 Dark Mode</span><label class="toggle-switch" data-setting="darkMode"><input type="checkbox" id="sDarkMode"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🎨 Accent Color</span><div class="color-group" data-setting="accentColor"><button class="color-dot green active" data-value="green"></button><button class="color-dot blue" data-value="blue"></button><button class="color-dot purple" data-value="purple"></button><button class="color-dot orange" data-value="orange"></button><button class="color-dot red" data-value="red"></button></div></div>
+      <div class="setting-row"><span class="setting-label">🖥 Interface Mode</span><div class="radio-group" data-setting="interfaceMode"><button class="radio-opt" data-value="minimal">Minimal</button><button class="radio-opt active" data-value="glassmorphism">Glass</button><button class="radio-opt" data-value="neon">Neon</button></div></div>
+      <div class="setting-row"><span class="setting-label">✨ Animations</span><label class="toggle-switch" data-setting="animations"><input type="checkbox" id="sAnimations" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔤 Font Size</span><select class="setting-select" id="sFontSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+      <div class="setting-row"><span class="setting-label">🌐 Language</span><select class="setting-select" id="sLanguage"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option></select></div>
+      <div class="setting-row"><span class="setting-label">📱 Layout Width</span><div class="radio-group" data-setting="layoutWidth"><button class="radio-opt active" data-value="full">Full</button><button class="radio-opt" data-value="boxed">Boxed</button></div></div>
+      <div class="setting-row"><span class="setting-label">🔔 Notifications</span><label class="toggle-switch" data-setting="notifications"><input type="checkbox" id="sNotifications" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔊 Sound Effects</span><label class="toggle-switch" data-setting="soundEffects"><input type="checkbox" id="sSoundEffects"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">⚡ Performance Mode</span><label class="toggle-switch" data-setting="performance"><input type="checkbox" id="sPerformance"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row save-row"><button class="btn btn-primary btn-block" id="settingsSave"><i class="fas fa-check"></i> Save Preferences</button></div>
+    </div>
+  </div>
+
+  <!-- ===== AI ASSISTANT FLOATING BUTTON ===== -->
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script src="services.js"></script>
+
+</body>
+</html>

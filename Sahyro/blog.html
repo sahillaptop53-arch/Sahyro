@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Blog — Sahyro</title>
+  <meta name="description" content="Discover coding tutorials, AI innovations, app development workflows, automation systems, and modern developer resources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      var theme = localStorage.getItem('sahyro-theme') || 'light';
+      var accent = localStorage.getItem('sahyro-accent') || 'green';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-accent', accent);
+      var perf = localStorage.getItem('sahyro-performance');
+      if (perf === 'true') document.documentElement.setAttribute('data-performance', 'true');
+      var font = localStorage.getItem('sahyro-fontsize');
+      if (font) document.documentElement.setAttribute('data-font', font);
+      var layout = localStorage.getItem('sahyro-layoutWidth');
+      if (layout) document.documentElement.setAttribute('data-layout', layout);
+      var interfaceMode = localStorage.getItem('sahyro-interfaceMode');
+      if (interfaceMode) document.documentElement.setAttribute('data-interface', interfaceMode);
+    })();
+  </script>
+  <style>
+    body.page-entering { opacity: 0; }
+    body.page-entered { opacity: 1; transition: opacity 0.35s ease; }
+  </style>
+</head>
+<body class="page-entering">
+
+  <!-- ===== 1. NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Sahyro</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="ai-tools.html" class="nav-link">AI Tools</a>
+        <a href="apps.html" class="nav-link">Apps</a>
+        <a href="social-media.html" class="nav-link">Social Media</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 2. BLOG HERO ===== -->
+  <section class="blog-hero" id="blog-hero">
+    <div class="blog-hero-bg">
+      <div class="glow-orb g1"></div>
+      <div class="glow-orb g2"></div>
+      <div class="glow-orb g3"></div>
+    </div>
+    <canvas id="blog-particles"></canvas>
+    <div class="container">
+      <div class="blog-hero-content" data-aos="fade-up">
+        <span class="section-tag">Our Blog</span>
+        <h1 class="blog-hero-title">Tech Blog</h1>
+        <p class="blog-hero-subtitle">Discover coding tutorials, AI innovations, app development workflows, automation systems, and modern developer resources.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. SEARCH & FILTER CONTROLS ===== -->
+  <section class="blog-controls">
+    <div class="container">
+      <div class="blog-controls-bar">
+        <div class="blog-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="blogSearch" placeholder="Search articles..." autocomplete="off">
+        </div>
+        <div class="blog-filters" id="blogFilters">
+          <button class="filter-chip active" data-filter="all">All Topics</button>
+          <button class="filter-chip" data-filter="ai">AI &amp; Machine Learning</button>
+          <button class="filter-chip" data-filter="web">Web Development</button>
+          <button class="filter-chip" data-filter="mobile">Mobile Development</button>
+          <button class="filter-chip" data-filter="uiux">UI/UX</button>
+          <button class="filter-chip" data-filter="programming">Programming</button>
+          <button class="filter-chip" data-filter="automation">Automation</button>
+          <button class="filter-chip" data-filter="saas">SaaS</button>
+          <button class="filter-chip" data-filter="social">Social Media</button>
+          <button class="filter-chip" data-filter="devops">DevOps</button>
+        </div>
+        <div class="blog-controls-right">
+          <select id="blogSort" class="blog-sort">
+            <option value="newest">Newest</option>
+            <option value="popular">Popular</option>
+            <option value="trending">Trending</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" aria-label="Grid view"><i class="fas fa-th"></i></button>
+            <button class="view-btn" data-view="list" aria-label="List view"><i class="fas fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. FEATURED BLOG ===== -->
+  <section class="blog-featured" data-aos="fade-up">
+    <div class="container">
+      <div class="featured-card" id="featuredBlog"></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. BLOG GRID ===== -->
+  <section class="blog-grid-section">
+    <div class="container">
+      <div class="blog-grid" id="blogGrid"></div>
+      <div class="blog-pagination" id="blogPagination"></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. NEWSLETTER ===== -->
+  <section class="blog-newsletter" data-aos="fade-up">
+    <div class="container">
+      <div class="newsletter-card">
+        <h2>Stay Updated</h2>
+        <p>Get AI tools, coding tutorials and digital growth tips directly in your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Sahyro</a>
+          <p>Crafting future-ready digital experiences. We build modern websites, apps, AI tools & automation systems.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="services.html">Web Development</a>
+            <a href="services.html">App Development</a>
+            <a href="services.html">AI Solutions</a>
+            <a href="services.html">UI/UX Design</a>
+            <a href="services.html">SaaS Development</a>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="services.html">Services</a>
+            <a href="blog.html">Blog</a>
+            <a href="index.html#ai-showcase">AI Solutions</a>
+            <a href="index.html#reviews">Reviews</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sahyro. All rights reserved. Crafted with <i class="fas fa-heart"></i></p>
+        <p class="tagline">Crafting Future-Ready Digital Experiences</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SETTINGS OVERLAY ===== -->
+  <div class="settings-overlay" id="settingsOverlay"></div>
+
+  <!-- ===== SETTINGS PANEL ===== -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+      <button class="settings-close" id="settingsClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row">
+        <span class="setting-label">🌙 Dark Mode</span>
+        <label class="toggle-switch" data-setting="darkMode">
+          <input type="checkbox" id="sDarkMode">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🎨 Accent Color</span>
+        <div class="color-group" data-setting="accentColor">
+          <button class="color-dot green active" data-value="green"></button>
+          <button class="color-dot blue" data-value="blue"></button>
+          <button class="color-dot purple" data-value="purple"></button>
+          <button class="color-dot orange" data-value="orange"></button>
+          <button class="color-dot red" data-value="red"></button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🖥 Interface Mode</span>
+        <div class="radio-group" data-setting="interfaceMode">
+          <button class="radio-opt" data-value="minimal">Minimal</button>
+          <button class="radio-opt active" data-value="glassmorphism">Glass</button>
+          <button class="radio-opt" data-value="neon">Neon</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">✨ Animations</span>
+        <label class="toggle-switch" data-setting="animations">
+          <input type="checkbox" id="sAnimations" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🔤 Font Size</span>
+        <select class="setting-select" id="sFontSize">
+          <option value="small">Small</option>
+          <option value="medium" selected>Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🌐 Language</span>
+        <select class="setting-select" id="sLanguage">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">📱 Layout Width</span>
+        <div class="radio-group" data-setting="layoutWidth">
+          <button class="radio-opt active" data-value="full">Full</button>
+          <button class="radio-opt" data-value="boxed">Boxed</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🔔 Notifications</span>
+        <label class="toggle-switch" data-setting="notifications">
+          <input type="checkbox" id="sNotifications" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🔊 Sound Effects</span>
+        <label class="toggle-switch" data-setting="soundEffects">
+          <input type="checkbox" id="sSoundEffects">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">⚡ Performance Mode</span>
+        <label class="toggle-switch" data-setting="performance">
+          <input type="checkbox" id="sPerformance">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row save-row">
+        <button class="btn btn-primary btn-block" id="settingsSave">
+          <i class="fas fa-check"></i> Save Preferences
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script src="blog.js"></script>
+
+</body>
+</html>

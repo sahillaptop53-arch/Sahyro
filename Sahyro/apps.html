@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps — Sahyro</title>
+  <meta name="description" content="Browse and buy ready-made Android, iOS, and Web apps. Billing systems, POS, project management, and e-commerce solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      var theme = localStorage.getItem('sahyro-theme') || 'light';
+      var accent = localStorage.getItem('sahyro-accent') || 'green';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-accent', accent);
+      var perf = localStorage.getItem('sahyro-performance');
+      if (perf === 'true') document.documentElement.setAttribute('data-performance', 'true');
+      var font = localStorage.getItem('sahyro-fontsize');
+      if (font) document.documentElement.setAttribute('data-font', font);
+      var layout = localStorage.getItem('sahyro-layoutWidth');
+      if (layout) document.documentElement.setAttribute('data-layout', layout);
+      var interfaceMode = localStorage.getItem('sahyro-interfaceMode');
+      if (interfaceMode) document.documentElement.setAttribute('data-interface', interfaceMode);
+    })();
+  </script>
+  <style>
+    body.page-entering { opacity: 0; }
+    body.page-entered { opacity: 1; transition: opacity 0.35s ease; }
+    .apps-hero { min-height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; padding: 120px 24px 60px; overflow: hidden; }
+    .apps-hero canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .apps-hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .apps-hero h1 { font-size: clamp(2rem,5vw,3.5rem); margin-bottom: 16px; }
+    .apps-hero p { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 32px; }
+    .apps-hero .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #111; padding: 6px 16px; border-radius: 100px; font-weight: 600; font-size: .85rem; margin-bottom: 20px; }
+    .apps-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; max-width: 1200px; margin: 0 auto 32px; padding: 0 24px; }
+    .apps-toolbar .search-wrap { flex: 1; min-width: 200px; position: relative; }
+    .apps-toolbar .search-wrap input { width: 100%; padding: 10px 16px 10px 40px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); font-size: .95rem; }
+    .apps-toolbar .search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .platform-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1200px; margin: 0 auto 32px; padding: 0 24px; }
+    .platform-chip { padding: 6px 16px; border-radius: 100px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-secondary); cursor: pointer; font-size: .85rem; font-weight: 500; transition: var(--transition); }
+    .platform-chip:hover, .platform-chip.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto 60px; padding: 0 24px; }
+    .app-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 28px; transition: var(--transition); backdrop-filter: blur(12px); position: relative; overflow: hidden; }
+    .app-card:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+    .app-card .app-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px; }
+    .app-card .platform-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; }
+    .app-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .app-card .app-desc { color: var(--text-secondary); font-size: .9rem; margin-bottom: 16px; line-height: 1.6; }
+    .app-card .app-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .app-card .app-features span { font-size: .75rem; padding: 3px 10px; border-radius: 100px; background: var(--accent-dim); color: var(--accent); }
+    .app-card .app-price { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+    .app-card .app-price small { font-size: .85rem; font-weight: 400; color: var(--text-secondary); }
+    .app-card .app-actions { display: flex; gap: 8px; }
+    .app-card .app-actions .btn { flex: 1; justify-content: center; }
+    .no-results { text-align: center; padding: 60px 24px; color: var(--text-secondary); grid-column: 1 / -1; }
+    .no-results i { font-size: 3rem; margin-bottom: 16px; opacity: .4; }
+    @media (max-width: 600px) { .apps-grid { grid-template-columns: 1fr; } .app-card .app-actions { flex-direction: column; } }
+  </style>
+</head>
+<body class="page-entering">
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Sahyro</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="ai-tools.html" class="nav-link">AI Tools</a>
+        <a href="apps.html" class="nav-link active">Apps</a>
+        <a href="social-media.html" class="nav-link">Social Media</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="apps-hero">
+    <canvas id="appsParticles"></canvas>
+    <div class="apps-hero-content" data-aos="fade-up">
+      <div class="badge"><i class="fas fa-rocket"></i> Ready-to-Launch Apps</div>
+      <h1>Premium <span style="color:var(--accent)">Apps</span> for Your Business</h1>
+      <p>Ready-made Android, iOS, and Web apps — fully functional, customizable, and affordable. Buy once, own forever.</p>
+    </div>
+  </section>
+
+  <div class="apps-toolbar">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="appSearch" placeholder="Search apps...">
+    </div>
+  </div>
+  <div class="platform-chips" id="platformChips">
+    <button class="platform-chip active" data-filter="all">All Platforms</button>
+    <button class="platform-chip" data-filter="Android"><i class="fab fa-android"></i> Android</button>
+    <button class="platform-chip" data-filter="iOS"><i class="fab fa-apple"></i> iOS</button>
+    <button class="platform-chip" data-filter="Web"><i class="fas fa-globe"></i> Web</button>
+    <button class="platform-chip" data-filter="Cross-Platform"><i class="fas fa-layer-group"></i> Cross-Platform</button>
+  </div>
+
+  <div class="apps-grid" id="appsGrid"></div>
+
+  <div class="settings-overlay" id="settingsOverlay"></div>
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+      <button class="settings-close" id="settingsClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row"><span class="setting-label">🌙 Dark Mode</span><label class="toggle-switch" data-setting="darkMode"><input type="checkbox" id="sDarkMode"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🎨 Accent Color</span><div class="color-group" data-setting="accentColor"><button class="color-dot green active" data-value="green"></button><button class="color-dot blue" data-value="blue"></button><button class="color-dot purple" data-value="purple"></button><button class="color-dot orange" data-value="orange"></button><button class="color-dot red" data-value="red"></button></div></div>
+      <div class="setting-row"><span class="setting-label">🖥 Interface Mode</span><div class="radio-group" data-setting="interfaceMode"><button class="radio-opt" data-value="minimal">Minimal</button><button class="radio-opt active" data-value="glassmorphism">Glass</button><button class="radio-opt" data-value="neon">Neon</button></div></div>
+      <div class="setting-row"><span class="setting-label">✨ Animations</span><label class="toggle-switch" data-setting="animations"><input type="checkbox" id="sAnimations" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔤 Font Size</span><select class="setting-select" id="sFontSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+      <div class="setting-row"><span class="setting-label">🌐 Language</span><select class="setting-select" id="sLanguage"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option></select></div>
+      <div class="setting-row"><span class="setting-label">📱 Layout Width</span><div class="radio-group" data-setting="layoutWidth"><button class="radio-opt active" data-value="full">Full</button><button class="radio-opt" data-value="boxed">Boxed</button></div></div>
+      <div class="setting-row"><span class="setting-label">🔔 Notifications</span><label class="toggle-switch" data-setting="notifications"><input type="checkbox" id="sNotifications" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔊 Sound Effects</span><label class="toggle-switch" data-setting="soundEffects"><input type="checkbox" id="sSoundEffects"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">⚡ Performance Mode</span><label class="toggle-switch" data-setting="performance"><input type="checkbox" id="sPerformance"><span class="toggle-slider"></span></label></div>
+
+      <div class="setting-row save-row"><button class="btn btn-primary btn-block" id="settingsSave"><i class="fas fa-check"></i> Save Preferences</button></div>
+    </div>
+  </div>
+
+  
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Sahyro</a>
+          <p>Crafting future-ready digital experiences. We build modern websites, apps, AI tools & automation systems.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="services.html">Web Development</a>
+            <a href="services.html">App Development</a>
+            <a href="services.html">AI Solutions</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="ai-tools.html">AI Tools</a>
+            <a href="apps.html">Apps</a>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="ai-tools.html">AI Tools</a>
+            <a href="apps.html">Apps</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sahyro. All rights reserved. Crafted with <i class="fas fa-heart"></i></p>
+        <p class="tagline">Crafting Future-Ready Digital Experiences</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.remove('page-entering');
+      document.body.classList.add('page-entered');
+      if (typeof AOS !== 'undefined') AOS.init({ duration: 800, once: true, offset: 100 });
+      const canvas = document.getElementById('appsParticles');
+      if (canvas) initAppParticles(canvas);
+
+      let allApps = [];
+      let activeFilter = 'all';
+      const grid = document.getElementById('appsGrid');
+      const searchInput = document.getElementById('appSearch');
+      const platformChips = document.getElementById('platformChips');
+
+      async function loadApps() {
+        allApps = (await fetchAppProducts()) || [];
+        renderApps();
+      }
+
+      function renderApps() {
+        const q = searchInput.value.toLowerCase().trim();
+        const filtered = allApps.filter(a => (activeFilter === 'all' || a.platform === activeFilter) && (!q || a.name.toLowerCase().includes(q) || (a.description || '').toLowerCase().includes(q)));
+        if (!filtered.length) { grid.innerHTML = '<div class="no-results"><i class="fas fa-search"></i><h3>No apps found</h3><p>Try a different filter or search term.</p></div>'; return; }
+        const colors = { 'Android': '#22c55e', 'iOS': '#6366f1', 'Web': '#3b82f6', 'Cross-Platform': '#a855f7' };
+        const icons = { 'Android': 'fab fa-android', 'iOS': 'fab fa-apple', 'Web': 'fas fa-globe', 'Cross-Platform': 'fas fa-layer-group' };
+        grid.innerHTML = filtered.map((a, i) => {
+          const features = (a.features || []).slice(0, 4).map(f => `<span>${f}</span>`).join('');
+          const c = colors[a.platform] || 'var(--accent)';
+          return `<div class="app-card" data-aos="fade-up" data-aos-delay="${i*80}"><div class="app-icon" style="background:${c}22;color:${c}"><i class="${a.icon||'fas fa-mobile-alt'}"></i></div><span class="platform-badge" style="background:${c}22;color:${c}"><i class="${icons[a.platform]}"></i> ${a.platform}</span><h3>${a.name}</h3><p class="app-desc">${a.description||''}</p><div class="app-features">${features}</div><div class="app-price">₹${Number(a.price).toLocaleString('en-IN')} <small>one-time</small></div><div class="app-actions"><button class="btn btn-outline btn-sm" onclick="showToast('Download info sent (demo)')"><i class="fas fa-download"></i> Download</button><button class="btn btn-primary btn-sm" onclick="showToast('Checkout coming soon!')"><i class="fas fa-shopping-cart"></i> Buy Now</button></div></div>`;
+        }).join('');
+        if (typeof AOS !== 'undefined') { try { AOS.refresh(); } catch(e) {} }
+      }
+
+      searchInput.addEventListener('input', renderApps);
+      platformChips.querySelectorAll('.platform-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          platformChips.querySelectorAll('.platform-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeFilter = chip.dataset.filter;
+          renderApps();
+        });
+      });
+      loadApps();
+    });
+
+    function initAppParticles(canvas) {
+      try {
+        const ctx = canvas.getContext('2d'); let p = [], a;
+        function r() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = canvas.parentElement.offsetHeight; }
+        function c(n) { p = []; for(let i=0;i<n;i++) p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2+1,sx:(Math.random()-0.5)*0.3,sy:(Math.random()-0.5)*0.3,o:Math.random()*0.3+0.05}); }
+        function d() {
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          const ac = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#69E54D';
+          p.forEach((q,i) => {
+            ctx.beginPath(); ctx.arc(q.x,q.y,q.size,0,Math.PI*2); ctx.fillStyle=ac; ctx.globalAlpha=q.o; ctx.fill();
+            for(let j=i+1;j<p.length;j++){const dx=q.x-p[j].x,dy=q.y-p[j].y;if(Math.sqrt(dx*dx+dy*dy)<100){ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p[j].x,p[j].y);ctx.strokeStyle=ac;ctx.globalAlpha=0.04;ctx.lineWidth=0.5;ctx.stroke();}}
+            q.x+=q.sx;q.y+=q.sy;if(q.x<0)q.x=canvas.width;if(q.x>canvas.width)q.x=0;if(q.y<0)q.y=canvas.height;if(q.y>canvas.height)q.y=0;
+          }); ctx.globalAlpha=1; a=requestAnimationFrame(d);
+        }
+        r(); c(Math.min(Math.floor(canvas.width*canvas.height/10000),60)); d();
+        window.addEventListener('resize',()=>{r();c(Math.min(Math.floor(canvas.width*canvas.height/10000),60));});
+      } catch(e) {}
+    }
+  </script>
+
+</body>
+</html>

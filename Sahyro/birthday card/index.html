@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Rahul! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">🎂 Rahul</a>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#message" class="nav-link">Message</a></li>
+        <li><a href="#timeline" class="nav-link">Timeline</a></li>
+        <li><a href="#amazing" class="nav-link">Amazing</a></li>
+        <li><a href="#surprise" class="nav-link">Surprise</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== MUSIC PLAYER ===== -->
+  <div class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <i class="fas fa-music" id="musicIcon"></i>
+  </div>
+  <audio id="birthdayAudio" loop>
+    <source src="assets/music/birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="floating-stars" id="floatingStars"></div>
+    <div class="hero-content">
+      <span class="crown">👑</span>
+      <div class="profile-frame">
+        <div class="profile-photo" id="profilePhoto" style="background: linear-gradient(135deg, #FFD166, #FF9BCF);">
+          <div class="profile-placeholder">🎂</div>
+          <img src="assets/images/profile-placeholder.jpg" alt="Rahul" id="profileImg" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+        </div>
+      </div>
+      <h1 class="hero-title">Happy Birthday</h1>
+      <h2 class="hero-name">Rahul</h2>
+      <p class="hero-greeting">Another year of being absolutely amazing!</p>
+      <a href="#gallery" class="explore-btn">Explore Your Surprise <i class="fas fa-arrow-down"></i></a>
+    </div>
+    <div class="confetti-container" id="confettiContainer"></div>
+  </section>
+
+  <!-- ===== SECTION 2: GALLERY ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">📸</span> Precious Moments</h2>
+      <p class="section-subtitle">Some beautiful memories captured in time</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" onclick="openLightbox(0)" style="background: linear-gradient(135deg, #FF9BCF, #FFD6E8);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 1</p></div>
+          <img src="assets/images/placeholder-1.jpg" alt="Memory 1" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 1</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)" style="background: linear-gradient(135deg, #FFD166, #FF9BCF);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 2</p></div>
+          <img src="assets/images/placeholder-2.jpg" alt="Memory 2" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 2</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)" style="background: linear-gradient(135deg, #FFD6E8, #FFD166);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 3</p></div>
+          <img src="assets/images/placeholder-3.jpg" alt="Memory 3" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 3</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)" style="background: linear-gradient(135deg, #FF7EB3, #FFD6E8);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 4</p></div>
+          <img src="assets/images/placeholder-4.jpg" alt="Memory 4" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 4</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)" style="background: linear-gradient(135deg, #FFD6E8, #FF9BCF);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 5</p></div>
+          <img src="assets/images/placeholder-5.jpg" alt="Memory 5" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 5</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)" style="background: linear-gradient(135deg, #FF9BCF, #FFD166);">
+          <div class="gallery-placeholder"><span>📸</span><p>Memory 6</p></div>
+          <img src="assets/images/placeholder-6.jpg" alt="Memory 6" class="gallery-img" onerror="this.style.display='none'" onload="this.style.display='block';this.previousElementSibling.style.display='none'">
+          <div class="gallery-overlay"><span>✨ Memory 6</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img src="" alt="" id="lightboxImg">
+  </div>
+
+  <!-- ===== SECTION 3: MESSAGE ===== -->
+  <section class="section message-section" id="message">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">💌</span> A Special Message</h2>
+      <div class="message-card">
+        <div class="message-flowers">🌸 🌺 🌸</div>
+        <div class="message-text" id="messageText"></div>
+        <div class="message-signature">— With lots of love ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: AGE ===== -->
+  <section class="section age-section" id="age">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">🎉</span> Years of Wonder</h2>
+      <div class="age-card">
+        <div class="age-stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+        <div class="age-number" id="ageNumber">0</div>
+        <div class="age-subtitle">Wonderful Years</div>
+        <p class="age-quote">"The more you praise and celebrate your life, the more there is in life to celebrate."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: TIMELINE ===== -->
+  <section class="section timeline-section" id="timeline">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">📅</span> Our Journey</h2>
+      <div class="timeline" id="timelineContainer">
+        <div class="timeline-item" data-year="2010">
+          <div class="timeline-icon"><i class="fas fa-star"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2010</span>
+            <h3>The Beginning</h3>
+            <p>Where everything started — the first chapter of an incredible story.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2013">
+          <div class="timeline-icon"><i class="fas fa-heart"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2013</span>
+            <h3>First Steps Together</h3>
+            <p>Building memories that would last a lifetime, step by step.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2016">
+          <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2016</span>
+            <h3>School Days</h3>
+            <p>Laughter, lessons, and unforgettable moments shared.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2019">
+          <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2019</span>
+            <h3>Growing Up</h3>
+            <p>New adventures, new dreams, and growing stronger together.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2022">
+          <div class="timeline-icon"><i class="fas fa-mountain"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2022</span>
+            <h3>Special Moments</h3>
+            <p>Conquering challenges and celebrating victories side by side.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2024">
+          <div class="timeline-icon"><i class="fas fa-infinity"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2024</span>
+            <h3>Today & Always</h3>
+            <p>Here's to the past, present, and all the beautiful tomorrows ahead!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: AMAZING QUALITIES ===== -->
+  <section class="section amazing-section" id="amazing">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">🌟</span> Why You're Amazing</h2>
+      <div class="qualities-grid">
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-heart"></i></div>
+          <h3>Heart of Gold</h3>
+          <p>Your kindness and generosity inspire everyone around you.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-smile"></i></div>
+          <h3>Beautiful Smile</h3>
+          <p>Your smile can light up even the darkest of days.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Strong Personality</h3>
+          <p>Your strength and determination are truly admirable.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Creative Mind</h3>
+          <p>Your creativity and ideas never cease to amaze.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Loyal Friend</h3>
+          <p>Your loyalty and trustworthiness make you one of a kind.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon"><i class="fas fa-star"></i></div>
+          <h3>Simply Amazing</h3>
+          <p>Because being you is more than enough. You're perfect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: SURPRISE ===== -->
+  <section class="section surprise-section" id="surprise">
+    <div class="container">
+      <h2 class="section-title"><span class="title-icon">🎁</span> Your Special Surprise</h2>
+      <div class="surprise-box">
+        <div id="surpriseReveal" class="surprise-hidden">
+          <div class="surprise-card">
+            <div class="surprise-hearts">💖 💖 💖 💖 💖</div>
+            <h3>Dear Rahul,</h3>
+            <p>
+              On this special day, I want you to know just how incredible you are.
+              Your journey has been filled with strength, laughter, and unforgettable moments.
+              Every memory we've shared is a treasure I hold close to my heart.
+            </p>
+            <p>
+              May this year bring you everything you've been dreaming of and more.
+              Keep shining, keep smiling, and keep being the amazing person you are.
+            </p>
+            <p class="surprise-final">Happy Birthday, dear friend! 🎂🎉</p>
+            <div class="surprise-hearts">💖 🎂 💖 🎈 💖</div>
+          </div>
+        </div>
+        <button class="surprise-btn" id="surpriseBtn" onclick="revealSurprise()">
+          <i class="fas fa-gift"></i> Open Your Surprise
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLOATING DECORATIONS ===== -->
+  <div class="floating-decorations" id="floatingDecorations"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Made with <i class="fas fa-heart" style="color:#ff4d4d;"></i> especially for you, Rahul</p>
+    <p class="footer-sub">Happy Birthday! 🎂🎉</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

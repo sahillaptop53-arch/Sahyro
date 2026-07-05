@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tools — Sahyro</title>
+  <meta name="description" content="Browse and buy premium AI tools. Chatbots, image generators, voice assistants, and automation tools with live preview.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      var theme = localStorage.getItem('sahyro-theme') || 'light';
+      var accent = localStorage.getItem('sahyro-accent') || 'green';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-accent', accent);
+      var perf = localStorage.getItem('sahyro-performance');
+      if (perf === 'true') document.documentElement.setAttribute('data-performance', 'true');
+      var font = localStorage.getItem('sahyro-fontsize');
+      if (font) document.documentElement.setAttribute('data-font', font);
+      var layout = localStorage.getItem('sahyro-layoutWidth');
+      if (layout) document.documentElement.setAttribute('data-layout', layout);
+      var interfaceMode = localStorage.getItem('sahyro-interfaceMode');
+      if (interfaceMode) document.documentElement.setAttribute('data-interface', interfaceMode);
+    })();
+  </script>
+  <style>
+    body.page-entering { opacity: 0; }
+    body.page-entered { opacity: 1; transition: opacity 0.35s ease; }
+    .ai-hero {
+      min-height: 50vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; padding: 120px 24px 60px; overflow: hidden;
+    }
+    .ai-hero canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .ai-hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .ai-hero h1 { font-size: clamp(2rem,5vw,3.5rem); margin-bottom: 16px; }
+    .ai-hero p { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 32px; }
+    .ai-hero .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #111; padding: 6px 16px; border-radius: 100px; font-weight: 600; font-size: .85rem; margin-bottom: 20px; }
+    .ai-tools-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; max-width: 1200px; margin: 0 auto 32px; padding: 0 24px; }
+    .ai-tools-toolbar .search-wrap { flex: 1; min-width: 200px; position: relative; }
+    .ai-tools-toolbar .search-wrap input { width: 100%; padding: 10px 16px 10px 40px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); font-size: .95rem; }
+    .ai-tools-toolbar .search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .ai-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1200px; margin: 0 auto 32px; padding: 0 24px; }
+    .ai-filter-chip { padding: 6px 16px; border-radius: 100px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-secondary); cursor: pointer; font-size: .85rem; font-weight: 500; transition: var(--transition); }
+    .ai-filter-chip:hover, .ai-filter-chip.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .ai-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto 60px; padding: 0 24px; }
+    .ai-tool-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 28px; transition: var(--transition); backdrop-filter: blur(12px); position: relative; overflow: hidden; }
+    .ai-tool-card:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+    .ai-tool-card .tool-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px; background: var(--accent-dim); color: var(--accent); }
+    .ai-tool-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .ai-tool-card .tool-desc { color: var(--text-secondary); font-size: .9rem; margin-bottom: 16px; line-height: 1.6; }
+    .ai-tool-card .tool-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .ai-tool-card .tool-features span { font-size: .75rem; padding: 3px 10px; border-radius: 100px; background: var(--accent-dim); color: var(--accent); }
+    .ai-tool-card .tool-price { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+    .ai-tool-card .tool-price small { font-size: .85rem; font-weight: 400; color: var(--text-secondary); }
+    .ai-tool-card .tool-actions { display: flex; gap: 8px; }
+    .ai-tool-card .tool-actions .btn { flex: 1; justify-content: center; }
+    .ai-tool-card.featured { border: 2px solid var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+    .ai-tool-card .price-cut { text-decoration: line-through; color: var(--text-secondary); font-size: 1rem; font-weight: 400; margin-right: 8px; }
+    .ai-tool-card .price-free { display: inline-block; background: var(--accent); color: #111; padding: 2px 10px; border-radius: 50px; font-size: .75rem; font-weight: 700; vertical-align: middle; margin-left: 4px; }
+    .preview-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .preview-overlay.open { display: flex; }
+    .preview-modal { background: var(--bg-primary); border-radius: var(--radius-lg); width: 100%; max-width: 680px; max-height: 85vh; overflow-y: auto; padding: 32px; position: relative; animation: modalIn .3s ease; }
+    @keyframes modalIn { from { opacity: 0; transform: scale(.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .preview-modal .close-preview { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.4rem; color: var(--text-secondary); cursor: pointer; }
+    .preview-modal h2 { margin-bottom: 8px; }
+    .preview-modal .preview-sub { color: var(--text-secondary); margin-bottom: 24px; font-size: .9rem; }
+    .preview-body { min-height: 300px; }
+    .chat-preview { display: flex; flex-direction: column; height: 400px; border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; }
+    .chat-preview .chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-preview .chat-msgs .msg { max-width: 80%; padding: 10px 16px; border-radius: 16px; font-size: .9rem; line-height: 1.5; }
+    .chat-preview .chat-msgs .msg.bot { align-self: flex-start; background: var(--accent-dim); color: var(--text-primary); border-bottom-left-radius: 4px; }
+    .chat-preview .chat-msgs .msg.user { align-self: flex-end; background: var(--accent); color: #111; border-bottom-right-radius: 4px; }
+    .chat-preview .chat-input-wrap { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--glass-border); }
+    .chat-preview .chat-input-wrap input { flex: 1; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); }
+    .chat-preview .chat-input-wrap button { padding: 10px 20px; border-radius: var(--radius-sm); }
+    .imagegen-preview { text-align: center; }
+    .imagegen-preview .prompt-wrap { display: flex; gap: 8px; margin-bottom: 20px; }
+    .imagegen-preview .prompt-wrap input { flex: 1; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); }
+    .imagegen-preview .image-result { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius); background: linear-gradient(135deg, var(--accent-dim), #111); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 2rem; transition: var(--transition); }
+    .imagegen-preview .image-result img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+    .voice-preview { text-align: center; padding: 40px 0; }
+    .voice-preview .mic-btn { width: 80px; height: 80px; border-radius: 50%; border: none; background: var(--accent); color: #111; font-size: 2rem; cursor: pointer; transition: var(--transition); margin-bottom: 20px; }
+    .voice-preview .mic-btn:hover { transform: scale(1.1); box-shadow: 0 0 40px var(--accent-glow); }
+    .voice-preview .voice-text { background: var(--glass-bg); padding: 16px; border-radius: var(--radius); border: 1px solid var(--glass-border); margin-top: 16px; min-height: 60px; }
+    .automation-preview { padding: 20px 0; }
+    .automation-preview .workflow-step { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--glass-bg); border-radius: var(--radius-sm); margin-bottom: 8px; border: 1px solid var(--glass-border); }
+    .automation-preview .workflow-step .step-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .automation-preview .workflow-step .step-info { flex: 1; }
+    .automation-preview .workflow-step .step-info strong { display: block; font-size: .9rem; }
+    .automation-preview .workflow-step .step-info span { color: var(--text-secondary); font-size: .8rem; }
+    .automation-preview .workflow-arrow { text-align: center; color: var(--accent); padding: 4px 0; }
+    .no-results { text-align: center; padding: 60px 24px; color: var(--text-secondary); grid-column: 1 / -1; }
+    .no-results i { font-size: 3rem; margin-bottom: 16px; opacity: .4; }
+    @media (max-width: 600px) { .ai-tools-grid { grid-template-columns: 1fr; } .ai-tool-card .tool-actions { flex-direction: column; } }
+    .browser-overlay { position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 40px 24px; }
+    .browser-overlay.open { display: flex; }
+    .browser-frame { width: 100%; max-width: 960px; height: 85vh; max-height: 700px; background: var(--bg-primary, #fff); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 64px rgba(0,0,0,0.3); animation: modalIn .35s ease; }
+    .browser-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-primary, #f5f5f7); border-bottom: 1px solid var(--glass-border, rgba(0,0,0,0.08)); flex-shrink: 0; }
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .browser-dot.red { background: #ff5f57; }
+    .browser-dot.yellow { background: #ffbd2e; }
+    .browser-dot.green { background: #28c840; }
+    .browser-dot.red:hover, .browser-dot.yellow:hover, .browser-dot.green:hover { filter: brightness(1.2); }
+    .browser-address { flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 50px; background: var(--glass-bg, rgba(0,0,0,0.05)); border: 1px solid var(--glass-border, rgba(0,0,0,0.08)); color: var(--text-secondary, #888); font-size: .82rem; }
+    .browser-address i { font-size: .75rem; color: var(--accent); }
+    .browser-address-url { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .browser-nav-btns { display: flex; gap: 4px; color: var(--text-secondary, #888); font-size: .9rem; }
+    .browser-nav-btns i { cursor: pointer; padding: 4px; border-radius: 4px; transition: .2s; }
+    .browser-nav-btns i:hover { background: var(--glass-bg, rgba(0,0,0,0.05)); }
+    .browser-body { flex: 1; background: #fff; position: relative; }
+    .browser-body iframe { width: 100%; height: 100%; border: none; }
+    .browser-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.5rem; color: var(--text-secondary); cursor: pointer; z-index: 2; transition: .2s; }
+    .browser-close:hover { color: var(--accent); }
+    [data-theme="dark"] .browser-frame { background: #1a1a22; }
+    [data-theme="dark"] .browser-toolbar { background: #1a1a22; border-color: rgba(255,255,255,0.06); }
+    [data-theme="dark"] .browser-address { background: #2a2a36; border-color: rgba(255,255,255,0.1); color: #aaa; }
+    [data-theme="dark"] .browser-body { background: #0f0f13; }
+    .wizard-overlay { position: fixed; inset: 0; z-index: 10002; background: rgba(0,0,0,0.65); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .wizard-overlay.open { display: flex; }
+    .wizard-box { background: var(--bg-primary, #fff); border-radius: 20px; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; padding: 36px 32px; box-shadow: 0 24px 64px rgba(0,0,0,0.2); animation: modalIn .35s ease; }
+    [data-theme="dark"] .wizard-box { background: #1a1a22; }
+    .wizard-box h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .wizard-box .wizard-sub { color: var(--text-secondary); font-size: .9rem; margin-bottom: 24px; }
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; }
+    .wizard-step label { display: block; font-size: .85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .wizard-step input, .wizard-step textarea, .wizard-step select {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--glass-border, rgba(0,0,0,0.1));
+      background: var(--glass-bg, rgba(0,0,0,0.03)); color: var(--text-primary); font-family: var(--font-body);
+      font-size: .95rem; margin-bottom: 20px; transition: .2s; outline: none;
+    }
+    [data-theme="dark"] .wizard-step input, [data-theme="dark"] .wizard-step textarea, [data-theme="dark"] .wizard-step select { background: #2a2a36; border-color: rgba(255,255,255,0.1); color: #e1e1e6; }
+    .wizard-step input:focus, .wizard-step textarea:focus, .wizard-step select:focus { border-color: var(--accent); }
+    .wizard-step textarea { resize: vertical; min-height: 100px; }
+    .wizard-step .step-num { font-size: .75rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .wizard-nav { display: flex; gap: 12px; margin-top: 8px; }
+    .wizard-nav .btn { flex: 1; justify-content: center; padding: 12px; }
+    .wizard-progress { display: flex; gap: 8px; margin-bottom: 24px; justify-content: center; }
+    .wizard-progress span { width: 10px; height: 10px; border-radius: 50%; background: var(--glass-border, rgba(0,0,0,0.12)); transition: .3s; }
+    .wizard-progress span.done { background: var(--accent); }
+    .wizard-progress span.active { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); transform: scale(1.3); }
+  </style>
+</head>
+<body class="page-entering">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Sahyro</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="ai-tools.html" class="nav-link active">AI Tools</a>
+        <a href="apps.html" class="nav-link">Apps</a>
+        <a href="social-media.html" class="nav-link">Social Media</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== AI TOOLS HERO ===== -->
+  <section class="ai-hero">
+    <canvas id="aiToolsParticles"></canvas>
+    <div class="ai-hero-content" data-aos="fade-up">
+      <div class="badge"><i class="fas fa-sparkles"></i> Premium AI Tools</div>
+      <h1>Supercharge Your Workflow<br>with <span style="color:var(--accent)">AI Tools</span></h1>
+      <p>Pre-built AI-powered tools ready to deploy. Chatbots, image generators, voice assistants, and automation — try them live before you buy.</p>
+    </div>
+  </section>
+
+  <!-- ===== TOOLBAR + FILTERS ===== -->
+  <div class="ai-tools-toolbar">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="aiToolSearch" placeholder="Search AI tools...">
+    </div>
+  </div>
+  <div class="ai-filter-chips" id="aiFilterChips">
+    <button class="ai-filter-chip active" data-filter="all">All Tools</button>
+  </div>
+
+  <!-- ===== TOOLS GRID ===== -->
+  <div class="ai-tools-grid" id="aiToolsGrid"></div>
+
+  <!-- ===== PREVIEW MODAL ===== -->
+  <div class="preview-overlay" id="previewOverlay">
+    <div class="preview-modal">
+      <button class="close-preview" id="closePreview"><i class="fas fa-times"></i></button>
+      <h2 id="previewTitle">Tool Preview</h2>
+      <p class="preview-sub" id="previewSub">Try it live before you buy</p>
+      <div class="preview-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS OVERLAY ===== -->
+  <div class="settings-overlay" id="settingsOverlay"></div>
+
+  <!-- ===== SETTINGS PANEL ===== -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+      <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+      <button class="settings-close" id="settingsClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row"><span class="setting-label">🌙 Dark Mode</span><label class="toggle-switch" data-setting="darkMode"><input type="checkbox" id="sDarkMode"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🎨 Accent Color</span><div class="color-group" data-setting="accentColor"><button class="color-dot green active" data-value="green"></button><button class="color-dot blue" data-value="blue"></button><button class="color-dot purple" data-value="purple"></button><button class="color-dot orange" data-value="orange"></button><button class="color-dot red" data-value="red"></button></div></div>
+      <div class="setting-row"><span class="setting-label">🖥 Interface Mode</span><div class="radio-group" data-setting="interfaceMode"><button class="radio-opt" data-value="minimal">Minimal</button><button class="radio-opt active" data-value="glassmorphism">Glass</button><button class="radio-opt" data-value="neon">Neon</button></div></div>
+      <div class="setting-row"><span class="setting-label">✨ Animations</span><label class="toggle-switch" data-setting="animations"><input type="checkbox" id="sAnimations" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔤 Font Size</span><select class="setting-select" id="sFontSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+      <div class="setting-row"><span class="setting-label">🌐 Language</span><select class="setting-select" id="sLanguage"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option></select></div>
+      <div class="setting-row"><span class="setting-label">📱 Layout Width</span><div class="radio-group" data-setting="layoutWidth"><button class="radio-opt active" data-value="full">Full</button><button class="radio-opt" data-value="boxed">Boxed</button></div></div>
+      <div class="setting-row"><span class="setting-label">🔔 Notifications</span><label class="toggle-switch" data-setting="notifications"><input type="checkbox" id="sNotifications" checked><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">🔊 Sound Effects</span><label class="toggle-switch" data-setting="soundEffects"><input type="checkbox" id="sSoundEffects"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">⚡ Performance Mode</span><label class="toggle-switch" data-setting="performance"><input type="checkbox" id="sPerformance"><span class="toggle-slider"></span></label></div>
+      <!-- AI Assistant setting removed -->
+      <div class="setting-row save-row"><button class="btn btn-primary btn-block" id="settingsSave"><i class="fas fa-check"></i> Save Preferences</button></div>
+    </div>
+  </div>
+
+  <!-- ===== AI ASSISTANT ===== -->
+  <!-- AI Assistant removed -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Sahyro</a>
+          <p>Crafting future-ready digital experiences. We build modern websites, apps, AI tools & automation systems.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="services.html">Web Development</a>
+            <a href="services.html">App Development</a>
+            <a href="services.html">AI Solutions</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="ai-tools.html">AI Tools</a>
+            <a href="apps.html">Apps</a>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="ai-tools.html">AI Tools</a>
+            <a href="apps.html">Apps</a>
+            <a href="social-media.html">Social Media</a>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sahyro. All rights reserved. Crafted with <i class="fas fa-heart"></i></p>
+        <p class="tagline">Crafting Future-Ready Digital Experiences</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.remove('page-entering');
+      document.body.classList.add('page-entered');
+      if (typeof AOS !== 'undefined') AOS.init({ duration: 800, once: true, offset: 100 });
+      const canvas = document.getElementById('aiToolsParticles');
+      if (canvas) initAiParticles(canvas);
+
+      let allTools = [];
+      let activeFilter = 'all';
+      const grid = document.getElementById('aiToolsGrid');
+      const searchInput = document.getElementById('aiToolSearch');
+      const filterChips = document.getElementById('aiFilterChips');
+      const previewOverlay = document.getElementById('previewOverlay');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewSub = document.getElementById('previewSub');
+      const previewBody = document.getElementById('previewBody');
+
+      async function loadTools() {
+        const [categories, tools] = await Promise.all([fetchToolCategories(), fetchAITools()]);
+        allTools = tools || [];
+        filterChips.innerHTML = '<button class="ai-filter-chip active" data-filter="all">All Tools</button>';
+        (categories || []).forEach(c => {
+          const chip = document.createElement('button');
+          chip.className = 'ai-filter-chip';
+          chip.dataset.filter = c.name.toLowerCase();
+          chip.innerHTML = `<i class="${c.icon}"></i> ${c.name}`;
+          chip.addEventListener('click', () => {
+            filterChips.querySelectorAll('.ai-filter-chip').forEach(ch => ch.classList.remove('active'));
+            chip.classList.add('active');
+            activeFilter = chip.dataset.filter;
+            renderTools();
+          });
+          filterChips.appendChild(chip);
+        });
+        renderTools();
+      }
+
+      function renderTools() {
+        const q = searchInput.value.toLowerCase().trim();
+        const filtered = allTools.filter(t => {
+          const cat = (t.tool_categories?.name || '').toLowerCase();
+          return (activeFilter === 'all' || cat === activeFilter) && (!q || t.name.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q));
+        });
+        const staticCard = `<div class="ai-tool-card featured" data-aos="fade-up"><div class="tool-icon"><i class="fas fa-globe"></i></div><h3>Make Your Website</h3><p class="tool-desc">Get a stunning, fully functional website built for you. Custom design, responsive layout, and fast delivery.</p><div class="tool-features"><span>Custom Design</span><span>Responsive</span><span>Fast Delivery</span></div><div class="tool-price"><span class="price-cut">₹599</span>Free <span class="price-free">LIMITED</span></div><div class="tool-actions"><button class="btn btn-outline btn-sm" onclick="openBrowserPreview()"><i class="fas fa-play"></i> Live Preview</button><a href="javascript:void(0)" class="btn btn-primary btn-sm" onclick="openWizard()"><i class="fas fa-wand-magic-sparkles"></i> Make Your Website</a></div></div>`;
+        if (!filtered.length) { grid.innerHTML = staticCard + '<div class="no-results"><i class="fas fa-search"></i><h3>No tools found</h3><p>Try a different filter or search term.</p></div>'; return; }
+        grid.innerHTML = staticCard + filtered.map((t, i) => {
+          const features = (t.features || []).slice(0, 3).map(f => `<span>${f}</span>`).join('');
+          return `<div class="ai-tool-card" data-aos="fade-up" data-aos-delay="${i * 80}"><div class="tool-icon"><i class="${t.icon || 'fas fa-robot'}"></i></div><h3>${t.name}</h3><p class="tool-desc">${t.description || ''}</p><div class="tool-features">${features}</div><div class="tool-price">₹${Number(t.price).toLocaleString('en-IN')} <small>one-time</small></div><div class="tool-actions"><button class="btn btn-outline btn-sm" onclick="openPreview('${t.id}')"><i class="fas fa-play"></i> Live Preview</button><button class="btn btn-primary btn-sm" onclick="showToast('Checkout coming soon!')"><i class="fas fa-shopping-cart"></i> Buy Now</button></div></div>`;
+        }).join('');
+        if (typeof AOS !== 'undefined') { try { AOS.refresh(); } catch(e) {} }
+      }
+
+      searchInput.addEventListener('input', renderTools);
+
+      window.openPreview = function(id) {
+        const tool = allTools.find(t => t.id === id);
+        if (!tool) return;
+        previewTitle.textContent = tool.name;
+        previewSub.textContent = 'Try it live — interactive demo';
+        const type = tool.preview_code || 'chatbot';
+        previewBody.innerHTML = renderPreview(type, tool);
+        previewOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      function renderPreview(type, tool) {
+        switch(type) {
+          case 'chatbot': return `<div class="chat-preview"><div class="chat-msgs" id="chatMsgs"><div class="msg bot">Hi! I'm ${tool.name}. Ask me anything about our services or pricing.</div></div><div class="chat-input-wrap"><input type="text" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn btn-primary btn-sm" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button></div></div>`;
+          case 'imagegen': return `<div class="imagegen-preview"><div class="prompt-wrap"><input type="text" id="imgPrompt" placeholder="Describe an image..." value="A futuristic cityscape at sunset"><button class="btn btn-primary btn-sm" onclick="generateImage()"><i class="fas fa-wand-magic-sparkles"></i> Generate</button></div><div class="image-result" id="imageResult"><i class="fas fa-image"></i></div></div>`;
+          case 'voice': return `<div class="voice-preview"><button class="mic-btn" onclick="toggleVoice()"><i class="fas fa-microphone" id="micIcon"></i></button><p style="color:var(--text-secondary)">Click the microphone and say something</p><div class="voice-text" id="voiceText">Waiting for input...</div></div>`;
+          case 'automation': return `<div class="automation-preview"><div class="workflow-step"><div class="step-icon"><i class="fas fa-envelope"></i></div><div class="step-info"><strong>Trigger: New Email</strong><span>When a new email arrives in Gmail</span></div></div><div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div><div class="workflow-step"><div class="step-icon"><i class="fas fa-file-export"></i></div><div class="step-info"><strong>Action: Extract Data</strong><span>Parse email content and extract key fields</span></div></div><div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div><div class="workflow-step"><div class="step-icon"><i class="fas fa-database"></i></div><div class="step-info"><strong>Action: Save to Sheet</strong><span>Append extracted data to Google Sheets</span></div></div><div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div><div class="workflow-step"><div class="step-icon"><i class="fas fa-bell"></i></div><div class="step-info"><strong>Action: Notify</strong><span>Send Slack notification with summary</span></div></div><button class="btn btn-primary btn-sm" style="margin-top:16px;width:100%" onclick="showToast('Workflow executed successfully!')"><i class="fas fa-play"></i> Run Demo Workflow</button></div>`;
+          default: return `<p style="text-align:center;padding:40px;color:var(--text-secondary)">Preview not available for this tool.</p>`;
+        }
+      }
+
+      window.sendChat = function() {
+        const input = document.getElementById('chatInput');
+        const msgs = document.getElementById('chatMsgs');
+        if (!input.value.trim()) return;
+        msgs.innerHTML += `<div class="msg user">${input.value}</div>`;
+        input.value = '';
+        setTimeout(() => { msgs.innerHTML += `<div class="msg bot">${["Great question! Our AI tools are fully customizable.","That's a popular feature! Included in all plans.","Sure! One-time purchase, no subscription needed.","Absolutely! Full documentation and support included."][Math.floor(Math.random()*4)]}</div>`; msgs.scrollTop = msgs.scrollHeight; }, 600);
+      };
+
+      window.generateImage = function() {
+        const prompt = document.getElementById('imgPrompt').value.trim();
+        const result = document.getElementById('imageResult');
+        if (!prompt) return;
+        result.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size:3rem"></i>';
+        setTimeout(() => { result.style.background = ['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)'][Math.floor(Math.random()*4)]; result.innerHTML = `<p style="color:white;font-size:1.1rem">✨ Generated: "${prompt.slice(0,40)}"</p><p style="color:rgba(255,255,255,0.6);font-size:.85rem">(Full quality in purchased version)</p>`; }, 1200);
+      };
+
+      window.toggleVoice = function() {
+        const icon = document.getElementById('micIcon');
+        const text = document.getElementById('voiceText');
+        icon.classList.toggle('fa-microphone'); icon.classList.toggle('fa-microphone-slash');
+        if (icon.classList.contains('fa-microphone-slash')) { text.textContent = '🎤 Listening... Speak now...'; setTimeout(() => { text.textContent = '🗣️ "Show me AI tool pricing" — Our AI tools start at ₹4,999.'; icon.classList.remove('fa-microphone-slash'); icon.classList.add('fa-microphone'); }, 2000); }
+        else text.textContent = 'Waiting for input...';
+      };
+
+      document.getElementById('closePreview').addEventListener('click', () => { previewOverlay.classList.remove('open'); document.body.style.overflow = ''; });
+      previewOverlay.addEventListener('click', (e) => { if (e.target === previewOverlay) { previewOverlay.classList.remove('open'); document.body.style.overflow = ''; } });
+      loadTools();
+    });
+
+    window.openBrowserPreview = function() {
+      const overlay = document.getElementById('browserPreview');
+      const iframe = document.getElementById('previewIframe');
+      const addr = document.getElementById('browserAddressUrl');
+      if (overlay) {
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      if (iframe) {
+        const base = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+        const src = base + 'birthday%20card/index.html';
+        iframe.src = src;
+        if (addr) addr.textContent = src;
+        iframe.onerror = function() { iframe.style.display = 'none'; };
+      }
+    };
+    window.closeBrowserPreview = function() {
+      const overlay = document.getElementById('browserPreview');
+      if (overlay) { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeBrowserPreview(); closeWizard(); }
+    });
+    document.addEventListener('click', function(e) {
+      const bp = document.getElementById('browserPreview');
+      const wz = document.getElementById('wizardModal');
+      if (bp && bp.classList.contains('open') && e.target === bp) closeBrowserPreview();
+      if (wz && wz.classList.contains('open') && e.target === wz) closeWizard();
+    });
+
+    // ===== WIZARD =====
+    let wizStep = 1;
+    window.openWizard = function() {
+      wizStep = 1;
+      document.getElementById('wizardModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateWizard();
+    };
+    window.closeWizard = function() {
+      document.getElementById('wizardModal').classList.remove('open');
+      document.body.style.overflow = '';
+    };
+    function updateWizard() {
+      document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+      document.querySelector(`.wizard-step[data-step="${wizStep}"]`).classList.add('active');
+      document.querySelectorAll('.wizard-progress span').forEach((s, i) => {
+        s.classList.toggle('done', i < wizStep - 1);
+        s.classList.toggle('active', i === wizStep - 1);
+      });
+      document.getElementById('wizPrev').style.display = wizStep > 1 ? 'inline-flex' : 'none';
+      document.getElementById('wizNext').style.display = wizStep < 5 ? 'inline-flex' : 'none';
+      document.getElementById('wizGenerate').style.display = wizStep === 5 ? 'inline-flex' : 'none';
+    }
+    window.wizPrev = function() { if (wizStep > 1) { wizStep--; updateWizard(); } };
+    window.wizNext = function() { if (wizStep < 5) { wizStep++; updateWizard(); } };
+
+    window.generateBirthdaySite = async function() {
+      const name = document.getElementById('wizName').value.trim() || 'Rahul';
+      const age = document.getElementById('wizAge').value || '25';
+      const relation = document.getElementById('wizRelation').value;
+      const yourName = document.getElementById('wizYourName').value.trim() || 'Your Friend';
+      const customMessage = document.getElementById('wizMessage').value.trim();
+
+      document.getElementById('wizardModal').classList.remove('open');
+
+      const overlay = document.getElementById('browserPreview');
+      const iframe = document.getElementById('previewIframe');
+      const addr = document.getElementById('browserAddressUrl');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (addr) addr.textContent = '✨ Generating your birthday website...';
+
+      try {
+        const base = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+        const [htmlResp, cssResp, jsResp] = await Promise.all([
+          fetch(base + 'birthday%20card/index.html'),
+          fetch(base + 'birthday%20card/css/style.css'),
+          fetch(base + 'birthday%20card/js/script.js')
+        ]);
+        let html = await htmlResp.text();
+        const css = await cssResp.text();
+        const js = await jsResp.text();
+
+        // Inline CSS
+        html = html.replace('</title>', '</title><style>' + css + '</style>');
+        // Remove external CSS link
+        html = html.replace(/<link[^>]*style\.css[^>]*>/, '');
+        // Remove external JS link, inline the script instead
+        html = html.replace(/<script[^>]*script\.js[^>]*><\/script>/, '<script>' + js + '<\/script>');
+        // Remove external font and icon links (keep them or inline them — keep CDN links)
+        // Replace placeholders
+        html = html.replace(/Rahul/g, name);
+        html = html.replace(/const target = \d+;/, 'const target = ' + age + ';');
+        html = html.replace(/dear friend/g, relation.toLowerCase());
+        html = html.replace(/Dear Friend/g, relation);
+        html = html.replace(/— With lots of love/g, '— With love, ' + yourName);
+        if (customMessage) {
+          const msgMatch = html.match(/const text = "([^"]+)"/);
+          if (msgMatch) html = html.replace(msgMatch[0], 'const text = "' + customMessage.replace(/"/g, '\\"') + '"');
+        }
+        // Remove the audio element (no MP3 available in generated version)
+        html = html.replace(/<audio[\s\S]*?<\/audio>/, '');
+        // Remove the MP3 source
+        html = html.replace(/<source[^>]*birthday\.mp3[^>]*>/, '');
+
+        iframe.srcdoc = html;
+        if (addr) addr.textContent = base + 'birthday%20card/index.html (customized)';
+      } catch(e) {
+        iframe.srcdoc = '<html><body style="display:flex;align-items:center;justify-content:center;font-family:sans-serif;padding:40px;text-align:center"><div><h2>⚠️ Could not generate</h2><p style="color:#888">Please run the website on a local server and try again.</p></div></body></html>';
+        if (addr) addr.textContent = 'Error: ' + e.message;
+      }
+    };
+
+    function initAiParticles(canvas) {
+      try {
+        const ctx = canvas.getContext('2d'); let particles = [], animId;
+        function resize() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = canvas.parentElement.offsetHeight; }
+        function create(count) { particles = []; for(let i=0;i<count;i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2+1,speedX:(Math.random()-0.5)*0.3,speedY:(Math.random()-0.5)*0.3,opacity:Math.random()*0.3+0.05}); }
+        function draw() {
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#69E54D';
+          particles.forEach((p,i) => {
+            ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fillStyle=accent; ctx.globalAlpha=p.opacity; ctx.fill();
+            for(let j=i+1;j<particles.length;j++){const dx=p.x-particles[j].x,dy=p.y-particles[j].y;if(Math.sqrt(dx*dx+dy*dy)<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=accent;ctx.globalAlpha=0.04;ctx.lineWidth=0.5;ctx.stroke();}}
+            p.x+=p.speedX;p.y+=p.speedY;if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+          }); ctx.globalAlpha=1; animId=requestAnimationFrame(draw);
+        }
+        resize(); create(Math.min(Math.floor(canvas.width*canvas.height/10000),60)); draw();
+        window.addEventListener('resize',()=>{resize();create(Math.min(Math.floor(canvas.width*canvas.height/10000),60));});
+      } catch(e) {}
+    }
+  </script>
+
+  <!-- ===== WIZARD MODAL ===== -->
+  <div class="wizard-overlay" id="wizardModal">
+    <div class="wizard-box">
+      <h2>🎂 Build a Birthday Website</h2>
+      <p class="wizard-sub">Answer a few questions and get a personalized birthday website instantly!</p>
+      <div class="wizard-progress" id="wizardProgress">
+        <span class="active"></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="wizard-step active" data-step="1">
+        <div class="step-num">Step 1 of 5</div>
+        <label>What is their name?</label>
+        <input type="text" id="wizName" placeholder="e.g. Rahul" value="Rahul">
+      </div>
+
+      <div class="wizard-step" data-step="2">
+        <div class="step-num">Step 2 of 5</div>
+        <label>How old are they turning?</label>
+        <input type="number" id="wizAge" placeholder="e.g. 25" value="25" min="1" max="120">
+      </div>
+
+      <div class="wizard-step" data-step="3">
+        <div class="step-num">Step 3 of 5</div>
+        <label>What is your relationship?</label>
+        <select id="wizRelation">
+          <option value="Friend">Friend</option>
+          <option value="Brother">Brother</option>
+          <option value="Sister">Sister</option>
+          <option value="Partner">Partner</option>
+          <option value="Son">Son</option>
+          <option value="Daughter">Daughter</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="wizard-step" data-step="4">
+        <div class="step-num">Step 4 of 5</div>
+        <label>What is your name?</label>
+        <input type="text" id="wizYourName" placeholder="Your name" value="Your Friend">
+      </div>
+
+      <div class="wizard-step" data-step="5">
+        <div class="step-num">Step 5 of 5 (Optional)</div>
+        <label>A personal message (optional)</label>
+        <textarea id="wizMessage" placeholder="Write something special...">You are one of the most incredible people I know. Your kindness, your strength, your laughter — they make the world a brighter place. Happy Birthday!</textarea>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-outline" id="wizPrev" onclick="wizPrev()" style="display:none"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" id="wizNext" onclick="wizNext()">Next <i class="fas fa-arrow-right"></i></button>
+        <button class="btn btn-primary" id="wizGenerate" onclick="generateBirthdaySite()" style="display:none"><i class="fas fa-wand-magic-sparkles"></i> Generate Website</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BROWSER PREVIEW OVERLAY ===== -->
+  <div class="browser-overlay" id="browserPreview">
+    <div class="browser-frame">
+      <div class="browser-toolbar">
+        <div class="browser-dots">
+          <span class="browser-dot red" onclick="closeBrowserPreview()"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+        </div>
+        <div class="browser-nav-btns">
+          <i class="fas fa-chevron-left"></i>
+          <i class="fas fa-chevron-right"></i>
+          <i class="fas fa-redo-alt"></i>
+        </div>
+        <div class="browser-address">
+          <i class="fas fa-lock"></i>
+          <span class="browser-address-url" id="browserAddressUrl">loading...</span>
+        </div>
+        <button class="browser-close" onclick="closeBrowserPreview()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="browser-body">
+        <iframe id="previewIframe" title="Website Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbase removed -->
+</body>
+</html>
